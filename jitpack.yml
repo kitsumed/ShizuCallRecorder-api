@@ -1,0 +1,11 @@
+jdk:
+  - openjdk17
+
+before_install:
+  - GRADLE_VER=$(grep distributionUrl gradle/wrapper/gradle-wrapper.properties | sed -E 's/.*gradle-([0-9a-zA-Z.-]+)-(bin|all).*/\1/')
+  - sdk install gradle "$GRADLE_VER"
+  - sdk use gradle "$GRADLE_VER"
+  - gradle wrapper
+
+install:
+  - ./gradlew :api:clean :api:publishReleasePublicationToMavenLocal
