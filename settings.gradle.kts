@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "ShizuCallRecorder-API"
 include(":api")
+include(":api-demo")
