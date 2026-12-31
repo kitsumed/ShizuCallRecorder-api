@@ -11,7 +11,7 @@ body:
       label: Checklist
       description: Please confirm the following before continuing
       options:
-        - label: I have read the readme, contributing guide, searched existing [issues](https://github.com/kitsumed/ShizuCallRecorder/issues) and this is not a duplicate.
+        - label: I have read the readme, contributing guide, searched existing [issues](https://github.com/kitsumed/ShizuCallRecorder-api/issues) and this is not a duplicate.
           required: true
         - label: I am using the latest version of the API
           required: true
