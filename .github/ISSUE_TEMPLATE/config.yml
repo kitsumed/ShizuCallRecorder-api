@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: API Implementation Guide
+    url: https://github.com/kitsumed/ShizuCallRecorder-api/blob/main/IMPLEMENTATION.md
+    about: Guide on how to use the API.
