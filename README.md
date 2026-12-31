@@ -35,20 +35,20 @@ Add the dependency to your module `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.github.kitsumed:shizucallrecorder-api:1.0.0")
+    implementation("com.github.kitsumed:shizucallrecorder-api:v1.0.0")
 }
 ```
 
-- **Use GitHub release tag versions** (e.g., `1.0.0`). This repository has **GitHub immutable releases** enabled, which also locks release tags so they cannot be moved or overwritten after publishing. 
+- **Use GitHub release tag versions** (e.g., `v1.0.0`). This repository has **GitHub immutable releases** enabled, which also locks release tags so they cannot be moved or overwritten after publishing. 
 > Tips: Lock the checksums by optionally running `./gradlew --write-verification-metadata sha256` and commit `gradle/verification-metadata.xml` so unexpected artifact changes fail the build. You would need to update the sha256 after every library update.
 
 ## Github Submodule
 
-Add the repository as a submodule and check out a release tag (e.g., `1.0.0`):
+Add the repository as a submodule and check out a release tag (e.g., `v1.0.0`):
 
 ```bash
 git submodule add https://github.com/kitsumed/ShizuCallRecorder-api.git external/ShizuCallRecorder-api
-git -C external/ShizuCallRecorder-api checkout 1.0.0
+git -C external/ShizuCallRecorder-api checkout v1.0.0
 ```
 
 Include it as a composite build in `settings.gradle.kts` so it keeps its own `gradle/libs.versions.toml` (avoiding alias clashes with your project) and substitutes the module dependency directly:
@@ -62,15 +62,15 @@ includeBuild("external/ShizuCallRecorder-api") {
 }
 ```
 
-Add the dependency to your module `build.gradle.kts` (no JitPack repository needed):
+Add the dependency to your module `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.github.kitsumed:shizucallrecorder-api:1.0.0")
+    implementation("com.github.kitsumed:shizucallrecorder-api")
 }
 ```
 
-- **Cloning:** use `git clone --recurse-submodules <your-repo>` (or run `git submodule update --init --recursive` afterward).
+- **Cloning:** use `git clone --recurse-submodules <your-repo>` (or run `git submodule update --init --recursive` afterward if already cloned).
 - **Updating:** run `git -C external/ShizuCallRecorder-api fetch --tags && git -C external/ShizuCallRecorder-api checkout <new-tag>`, then commit the updated submodule pointer.
 - **Note:** This builds `:api` from source, so your environment needs JDK 17 and Android SDK 37 installed. (May change in the future)
 
